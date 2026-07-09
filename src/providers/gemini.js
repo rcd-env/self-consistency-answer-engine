@@ -1,5 +1,6 @@
 import { GoogleGenAI } from "@google/genai";
 import { config } from "../configs/env.js";
+import { SYSTEM_PROMPT } from "../prompt/systemPrompt.js";
 
 const ai = new GoogleGenAI({
   apiKey: config.GEMINI_API_KEY,
@@ -12,6 +13,9 @@ export async function generateFromGemini(question) {
     const result = await ai.models.generateContent({
       model: "gemini-2.5-flash-lite",
       contents: question,
+      config: {
+        systemInstruction: SYSTEM_PROMPT,
+      },
     });
 
     return {

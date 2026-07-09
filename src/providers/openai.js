@@ -1,5 +1,6 @@
 import OpenAI from "openai";
 import { config } from "../configs/env.js";
+import { SYSTEM_PROMPT } from "../prompt/systemPrompt.js";
 
 const openai = new OpenAI({
   baseURL: "https://openrouter.ai/api/v1",
@@ -13,6 +14,10 @@ export async function generateFromGPT(question) {
     const result = await openai.chat.completions.create({
       model: config.OPENAI_MODEL_NAME,
       messages: [
+        {
+          role: "system",
+          content: SYSTEM_PROMPT,
+        },
         {
           role: "user",
           content: question,
